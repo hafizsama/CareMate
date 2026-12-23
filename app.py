@@ -3,6 +3,8 @@ import os
 
 import streamlit as st
 
+from core.bootstrap import ensure_knowledge_base
+
 from services.chat_service import ChatService
 from services.document_service import get_document_service
 
@@ -296,9 +298,14 @@ def main() -> None:
 
     configure_page()
 
-    try:
+try:
 
         load_global_css()
+
+        with st.spinner(
+        "Menyiapkan basis pengetahuan CareMate..."
+    ):
+            ensure_knowledge_base()
 
         initialize_application_state()
 
@@ -322,7 +329,7 @@ def main() -> None:
             document_service=document_service,
         )
 
-    except Exception:
+except Exception:
 
         logger.exception(
             "CareMate application execution failed."
