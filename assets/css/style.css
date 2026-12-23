@@ -1,0 +1,1232 @@
+/* =========================================================
+   CAREMATE - GLOBAL DESIGN SYSTEM
+   Version: 1.0.0
+   ========================================================= */
+
+
+/* =========================================================
+   01. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    --cm-primary: #0F766E;
+    --cm-primary-dark: #115E59;
+    --cm-primary-light: #E6F5F2;
+    --cm-accent: #CCFBF1;
+
+    --cm-background: #F8FAFC;
+    --cm-surface: #FFFFFF;
+    --cm-surface-muted: #F1F5F9;
+
+    --cm-text: #1E293B;
+    --cm-text-secondary: #475569;
+    --cm-text-muted: #64748B;
+
+    --cm-border: #E2E8F0;
+    --cm-border-dark: #CBD5E1;
+
+    --cm-success: #15803D;
+    --cm-success-bg: #F0FDF4;
+
+    --cm-warning: #92400E;
+    --cm-warning-bg: #FFFBEB;
+
+    --cm-danger: #B91C1C;
+    --cm-danger-bg: #FEF2F2;
+
+    --cm-info: #1D4ED8;
+    --cm-info-bg: #EFF6FF;
+
+    --cm-radius-sm: 6px;
+    --cm-radius-md: 10px;
+    --cm-radius-lg: 14px;
+    --cm-radius-xl: 20px;
+
+    --cm-shadow-sm:
+        0 1px 3px rgba(15, 23, 42, 0.05);
+
+    --cm-shadow-md:
+        0 4px 12px rgba(15, 23, 42, 0.06);
+
+    --cm-transition: 160ms ease;
+}
+
+
+/* =========================================================
+   02. GLOBAL APPLICATION
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.stApp {
+    background-color: var(--cm-background);
+    color: var(--cm-text);
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--cm-background);
+}
+
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1180px;
+    padding-top: 3.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+
+[data-testid="stHeader"] {
+    background-color: var(--cm-background);
+}
+
+::selection {
+    background-color: var(--cm-accent);
+    color: var(--cm-primary-dark);
+}
+
+
+/* =========================================================
+   03. TYPOGRAPHY
+   ========================================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cm-text);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 1.5rem;
+    line-height: 1.35;
+}
+
+h3 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--cm-text-muted);
+}
+
+a {
+    color: var(--cm-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--cm-border);
+    margin: 0.65rem 0;
+}
+
+
+/* =========================================================
+   04. SIDEBAR
+   ========================================================= */
+
+[data-testid="stSidebar"] {
+    background-color: var(--cm-surface);
+    border-right: 1px solid var(--cm-border);
+}
+
+[data-testid="stSidebarContent"] {
+    background-color: var(--cm-surface);
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.75rem;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 0.65rem 0;
+}
+
+.cm-sidebar-brand {
+    padding: 0.25rem 0 0.75rem;
+}
+
+.cm-sidebar-brand-title {
+    color: var(--cm-primary);
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.cm-sidebar-brand-subtitle {
+    color: var(--cm-text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.cm-section-label {
+    color: var(--cm-text-muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0.85rem 0 0.4rem;
+}
+
+
+/* =========================================================
+   05. BUTTONS
+   ========================================================= */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    min-height: 42px;
+    border-radius: var(--cm-radius-md);
+    border: 1px solid var(--cm-border-dark);
+    font-weight: 550;
+    transition:
+        background-color var(--cm-transition),
+        border-color var(--cm-transition),
+        color var(--cm-transition);
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    border-color: var(--cm-primary);
+    color: var(--cm-primary);
+}
+
+button[kind="primary"] {
+    background-color: var(--cm-primary);
+    border-color: var(--cm-primary);
+    color: #FFFFFF;
+}
+
+button[kind="primary"]:hover {
+    background-color: var(--cm-primary-dark);
+    border-color: var(--cm-primary-dark);
+    color: #FFFFFF;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--cm-primary);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   06. FORM ELEMENTS
+   ========================================================= */
+
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+    color: var(--cm-text);
+    font-size: 0.95rem;
+}
+
+[data-testid="stTextInput"] [data-baseweb="input"],
+[data-testid="stTextArea"] [data-baseweb="textarea"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: var(--cm-surface);
+    border-radius: var(--cm-radius-md);
+    border-color: var(--cm-border-dark);
+}
+
+[data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
+[data-testid="stTextArea"] [data-baseweb="textarea"]:focus-within {
+    border-color: var(--cm-primary);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.10);
+}
+
+
+/* =========================================================
+   07. PAGE HEADER
+   ========================================================= */
+
+.cm-page-header {
+    margin-bottom: 0.75rem;
+}
+
+.cm-page-title {
+    color: var(--cm-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+    margin: 0 0 0.4rem;
+    padding: 0;
+}
+
+.cm-page-description {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   08. CARDS
+   ========================================================= */
+
+.cm-card {
+    background-color: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--cm-shadow-sm);
+}
+
+.cm-card-title {
+    color: var(--cm-text);
+    font-size: 1rem;
+    font-weight: 650;
+    margin-bottom: 0.5rem;
+}
+
+.cm-card-description {
+    color: var(--cm-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: var(--cm-radius-lg);
+}
+
+
+/* =========================================================
+   09. CHAT WELCOME SCREEN
+   ========================================================= */
+
+.cm-welcome {
+    max-width: 680px;
+    margin: 1.25rem auto 1rem;
+    text-align: center;
+}
+
+.cm-welcome-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background-color: #E0F2EF;
+    color: var(--cm-primary);
+    border-radius: 16px;
+    margin-bottom: 0.75rem;
+}
+
+.cm-welcome-icon::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 32px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z'/%3E%3Cpath d='M3 12h5l2-4 3 8 2-4h6'/%3E%3C/svg%3E");
+}
+
+.cm-welcome-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cm-text);
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+    margin: 0;
+    padding: 0;
+}
+
+.cm-welcome-description {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0.65rem auto 0;
+    padding: 0;
+    max-width: 540px;
+}
+
+
+/* =========================================================
+   10. CHAT MESSAGES
+   ========================================================= */
+
+[data-testid="stChatMessage"] {
+    background-color: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-lg);
+    padding: 1.1rem;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--cm-shadow-sm);
+}
+
+[data-testid="stChatMessage"]:has(
+    [data-testid="stChatMessageAvatarUser"]
+) {
+    background-color: var(--cm-primary-light);
+    border-color: #D5EAE6;
+}
+
+[data-testid="stChatMessageContent"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stChatMessageContent"] p {
+    line-height: 1.75;
+}
+
+[data-testid="stChatMessageContent"] pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+[data-testid="stChatMessageAvatarAssistant"] {
+    background-color: var(--cm-primary);
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   11. CHAT INPUT
+   ========================================================= */
+
+[data-testid="stBottom"] {
+    background-color: var(--cm-background);
+}
+
+[data-testid="stChatInput"] {
+    border-radius: var(--cm-radius-lg);
+}
+
+[data-testid="stChatInput"] textarea {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+[data-testid="stChatInputSubmitButton"] {
+    color: var(--cm-primary);
+}
+
+
+/* =========================================================
+   12. SOURCE REFERENCES
+   ========================================================= */
+
+.cm-source-card {
+    background-color: var(--cm-surface-muted);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-md);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+.cm-source-title {
+    color: var(--cm-primary-dark);
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.cm-source-meta {
+    color: var(--cm-text-muted);
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+
+/* =========================================================
+   13. MEDICAL SAFETY & INFORMATION
+   ========================================================= */
+
+.cm-disclaimer {
+    color: var(--cm-text-muted);
+    font-size: 0.78rem;
+    text-align: center;
+    line-height: 1.65;
+    padding: 0.75rem 0;
+}
+
+.cm-notice {
+    padding: 1rem 1.15rem;
+    border-radius: var(--cm-radius-md);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin: 0.75rem 0;
+}
+
+.cm-notice-info {
+    background-color: var(--cm-info-bg);
+    border: 1px solid #BFDBFE;
+    color: var(--cm-info);
+}
+
+.cm-notice-success {
+    background-color: var(--cm-success-bg);
+    border: 1px solid #BBF7D0;
+    color: var(--cm-success);
+}
+
+.cm-notice-warning {
+    background-color: var(--cm-warning-bg);
+    border: 1px solid #FDE68A;
+    color: var(--cm-warning);
+}
+
+.cm-notice-danger {
+    background-color: var(--cm-danger-bg);
+    border: 1px solid #FECACA;
+    color: var(--cm-danger);
+}
+
+[data-testid="stAlert"] {
+    border-radius: var(--cm-radius-md);
+}
+
+
+/* =========================================================
+   14. METRICS
+   ========================================================= */
+
+[data-testid="stMetric"] {
+    background-color: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-lg);
+    padding: 1rem 1.25rem;
+    box-shadow: var(--cm-shadow-sm);
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--cm-text);
+    font-weight: 700;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--cm-text-muted);
+}
+
+
+/* =========================================================
+   15. KNOWLEDGE BASE & FILE UPLOADER
+   ========================================================= */
+
+[data-testid="stFileUploaderDropzone"] {
+    background-color: var(--cm-surface);
+    border: 1px dashed var(--cm-border-dark);
+    border-radius: var(--cm-radius-lg);
+    padding: 1.5rem;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--cm-primary);
+}
+
+[data-testid="stDataFrame"] {
+    border-radius: var(--cm-radius-md);
+}
+
+[data-testid="stExpander"] details {
+    background-color: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-md);
+}
+
+
+/* =========================================================
+   16. FOOTER
+   ========================================================= */
+
+.cm-footer {
+    color: var(--cm-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.65;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cm-border);
+    margin-top: 2rem;
+}
+
+
+/* =========================================================
+   17. RESPONSIVE DESIGN - TABLET
+   ========================================================= */
+
+@media screen and (max-width: 1024px) {
+
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 1.75rem;
+        padding-right: 1.75rem;
+    }
+
+    .cm-welcome-title {
+        font-size: 1.8rem;
+    }
+
+}
+
+
+/* =========================================================
+   18. RESPONSIVE DESIGN - MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 640px) {
+
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 1.75rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .cm-page-title {
+        font-size: 1.5rem;
+    }
+
+    .cm-welcome {
+        margin: 1rem auto;
+    }
+
+    .cm-welcome-title {
+        font-size: 1.55rem;
+    }
+
+    .cm-welcome-description {
+        font-size: 0.875rem;
+    }
+
+    .cm-card {
+        padding: 1rem;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 0.85rem;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        font-size: 16px;
+    }
+
+    .cm-disclaimer {
+        font-size: 0.72rem;
+    }
+
+}
+
+
+/* =========================================================
+   19. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   END OF CAREMATE GLOBAL STYLESHEET
+   ========================================================= */
+
+/* =========================================================
+   CAREMATE — FINAL TYPOGRAPHY REFINEMENT
+   ========================================================= */
+
+/* Main page headings */
+
+[data-testid="stMainBlockContainer"] h1,
+[data-testid="stMainBlockContainer"] .cm-page-title {
+    font-size: 1.875rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.035em !important;
+    color: var(--cm-text);
+}
+
+/* Section headings */
+
+[data-testid="stMainBlockContainer"] h2 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+}
+
+[data-testid="stMainBlockContainer"] h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+}
+
+/* Welcome heading */
+
+[data-testid="stMainBlockContainer"] .cm-welcome-title {
+    font-size: 1.625rem !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.035em !important;
+}
+
+/* Page descriptions */
+
+.cm-page-description {
+    font-size: 0.9375rem !important;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #475569;
+}
+
+/* Welcome description */
+
+.cm-welcome-description {
+    font-size: 0.9375rem !important;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #475569;
+}
+
+/* Section labels */
+
+.cm-section-label,
+.cm-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    color: #64748B;
+}
+
+/* Responsive typography */
+
+@media screen and (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"] h1,
+    [data-testid="stMainBlockContainer"] .cm-page-title {
+        font-size: 1.5rem !important;
+    }
+
+    [data-testid="stMainBlockContainer"] .cm-welcome-title {
+        font-size: 1.375rem !important;
+    }
+
+    .cm-page-description,
+    .cm-welcome-description {
+        font-size: 0.875rem !important;
+    }
+
+}
+
+
+/* ==================================================
+   20. PAGE HEADER CONSISTENCY
+   ================================================== */
+
+.cm-page-header {
+    margin: 0 0 0.75rem 0 !important;
+    padding: 0 !important;
+}
+
+.cm-page-header .cm-page-eyebrow {
+    display: block;
+    color: #0F766E !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem 0 !important;
+}
+
+.cm-page-header .cm-page-title {
+    font-size: 1.875rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.035em !important;
+    margin: 0 0 0.5rem 0 !important;
+    padding: 0 !important;
+}
+
+.cm-page-header .cm-page-description {
+    color: #475569 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+@media screen and (max-width: 768px) {
+    .cm-page-header .cm-page-title {
+        font-size: 1.5rem !important;
+    }
+
+    .cm-page-header .cm-page-description {
+        font-size: 0.875rem !important;
+    }
+}
+
+
+/* ==================================================
+   21. TEXT CONTRAST & READABILITY
+   ================================================== */
+
+:root {
+    --cm-text: #1E293B;
+    --cm-text-secondary: #475569;
+    --cm-text-muted: #64748B;
+}
+
+/* Streamlit captions */
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+[data-testid="stCaptionContainer"] span {
+    color: #64748B !important;
+    opacity: 1 !important;
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+/* Sidebar captions */
+
+[data-testid="stSidebar"]
+[data-testid="stCaptionContainer"],
+[data-testid="stSidebar"]
+[data-testid="stCaptionContainer"] p {
+    color: #64748B !important;
+    opacity: 1 !important;
+}
+
+/* Section labels */
+
+.cm-section-label {
+    color: #64748B !important;
+    opacity: 1 !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+/* Secondary descriptions */
+
+.cm-page-description,
+.cm-welcome-description {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+
+/* Source metadata */
+
+.cm-source-meta {
+    color: #64748B !important;
+    opacity: 1 !important;
+}
+
+/* Input placeholders */
+
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stChatInput"] textarea::placeholder,
+[data-testid="stTextArea"] textarea::placeholder {
+    color: #64748B !important;
+    opacity: 1 !important;
+}
+
+
+/* ==================================================
+   22. SPACING & WHITESPACE OPTIMIZATION
+   ================================================== */
+
+/* Main content spacing */
+
+[data-testid="stMainBlockContainer"]
+[data-testid="stVerticalBlock"] {
+    gap: 0.85rem;
+}
+
+/* Page header */
+
+.cm-page-header {
+    margin-bottom: 0.25rem !important;
+}
+
+.cm-page-header .cm-page-title {
+    margin-top: 0.35rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.cm-page-header .cm-page-description {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Main content dividers */
+
+[data-testid="stMainBlockContainer"] hr {
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Welcome screen */
+
+.cm-welcome {
+    margin-top: 0.75rem !important;
+    margin-bottom: 1rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+.cm-welcome-title {
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.cm-welcome-description {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0 !important;
+    line-height: 1.65 !important;
+}
+
+/* Section headings */
+
+[data-testid="stMainBlockContainer"] h2 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+[data-testid="stMainBlockContainer"] h3 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+/* Caption spacing */
+
+[data-testid="stMainBlockContainer"]
+[data-testid="stCaptionContainer"] p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Responsive spacing */
+
+@media screen and (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"]
+    [data-testid="stVerticalBlock"] {
+        gap: 0.65rem;
+    }
+
+    .cm-welcome {
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    [data-testid="stMainBlockContainer"] hr {
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+}
+
+/* ============================================================
+   KNOWLEDGE BASE - RESPONSIVE STATISTICS
+   ============================================================ */
+
+.cm-kb-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.cm-kb-stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E5E9;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+    min-height: 120px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cm-kb-stat-label {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #64748B;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.cm-kb-stat-value {
+    font-size: clamp(1.3rem, 2.3vw, 2rem);
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1100px) {
+
+    .cm-kb-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .cm-kb-stat-card {
+        padding: 16px;
+        min-height: 105px;
+    }
+
+    .cm-kb-stat-value {
+        font-size: 1.65rem;
+    }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 600px) {
+
+    .cm-kb-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cm-kb-stat-card {
+        padding: 14px;
+        min-height: 100px;
+        border-radius: 12px;
+        gap: 8px;
+    }
+
+    .cm-kb-stat-label {
+        font-size: 0.75rem;
+    }
+
+    .cm-kb-stat-value {
+        font-size: 1.4rem;
+    }
+}
+
+/* Extra small mobile */
+
+@media screen and (max-width: 340px) {
+
+    .cm-kb-stat-card {
+        padding: 10px;
+    }
+
+    .cm-kb-stat-value {
+        font-size: 1.15rem;
+    }
+}
+
+/* =========================================================
+   ABOUT PAGE - RESPONSIVE TECHNOLOGY CARDS
+   ========================================================= */
+
+.cm-about-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 8px 0 12px;
+}
+
+.cm-about-tech-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.cm-about-tech-label {
+    color: #64748B;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.cm-about-tech-value {
+    color: #1E293B;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+
+/* Tablet responsive */
+
+@media screen and (max-width: 1024px) {
+
+    .cm-about-tech-grid {
+        gap: 10px;
+    }
+
+    .cm-about-tech-card {
+        padding: 14px;
+    }
+
+    .cm-about-tech-value {
+        font-size: 22px;
+    }
+}
+
+
+/* Mobile responsive */
+
+@media screen and (max-width: 600px) {
+
+    .cm-about-tech-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .cm-about-tech-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        min-height: 58px;
+    }
+
+    .cm-about-tech-label {
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    .cm-about-tech-value {
+        font-size: 18px;
+        text-align: right;
+    }
+}
+
+/* ==================================================
+   MOBILE CHAT INPUT FIX
+   ================================================== */
+
+@media screen and (max-width: 640px) {
+
+    [data-testid="stChatInput"] {
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+        min-height: 48px !important;
+        max-height: 120px !important;
+        overflow-y: auto !important;
+        resize: none !important;
+        box-sizing: border-box !important;
+    }
+
+    [data-testid="stChatInput"] textarea:placeholder-shown {
+        height: 48px !important;
+    }
+
+}
+
+/* ==================================================
+   CHAT INPUT - EMPTY STATE HEIGHT FIX
+   ================================================== */
+
+[data-testid="stChatInput"] {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+[data-testid="stChatInputTextArea"] {
+    min-height: 24px !important;
+    max-height: 160px !important;
+    overflow-y: auto !important;
+}
+
+[data-testid="stChatInputTextArea"]:placeholder-shown {
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+}
+
+/* Mobile chat input */
+@media screen and (max-width: 640px) {
+    [data-testid="stChatInputTextArea"] {
+        font-size: 16px !important;
+        max-height: 120px !important;
+    }
+}
+
+/* ==================================================
+   CHAT INPUT - SEND BUTTON CONTRAST
+   ================================================== */
+
+[data-testid="stChatInputSubmitButton"]:not(:disabled) {
+    background-color: var(--cm-primary) !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:not(:disabled) svg {
+    color: #FFFFFF !important;
+    fill: currentColor !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:disabled {
+    color: #80B4AD !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:disabled svg {
+    color: #80B4AD !important;
+}
